@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>S.M.A.C — Smart Medical Advanced Care</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Space Grotesk',sans-serif;background:#08090f;color:#fff;overflow-x:hidden;font-size:15px}
+
+/* ── VARS ── */
+:root{
+  --c:#00e5ff;--c2:#a8ff3e;--c3:#ff6b6b;--ink:#08090f;
+  --w:rgba(255,255,255,.06);--wb:rgba(255,255,255,.1);
+  --mist:rgba(255,255,255,.45);--card:#0f1118;--border:rgba(255,255,255,.08);
+  --r:20px;--rp:100px
+}
+
+/* ════ SITEMAP ════ */
+#smp{display:none;position:fixed;inset:0;background:rgba(8,9,15,.97);z-index:9000;overflow-y:auto;padding:48px 32px}
+#smp.on{display:block}
+.smp-head{max-width:1100px;margin:0 auto 48px;display:flex;justify-content:space-between;align-items:center}
+.smp-title{font-family:'Bebas Neue',sans-serif;font-size:64px;color:var(--c);letter-spacing:3px;line-height:1}
+.smp-x{width:48px;height:48px;border-radius:50%;border:1px solid var(--border);background:0;color:#fff;font-size:20px;cursor:pointer;transition:.2s}
+.smp-x:hover{background:var(--wb)}
+.smp-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:40px}
+.smp-col h3{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--c);margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid rgba(0,229,255,.15)}
+.smp-col ul{list-style:none}
+.smp-col li{margin-bottom:11px}
+.smp-col a{color:var(--mist);text-decoration:none;font-size:13px;display:flex;align-items:center;gap:0;transition:.2s}
+.smp-col a:hover{color:#fff;gap:8px}
+.smp-col a::before{content:'→';color:var(--c);font-size:11px;width:0;overflow:hidden;transition:.2s}
+.smp-col a:hover::before{width:16px}
+@media(max-width:700px){.smp-grid{grid-template-columns:1fr 1fr}.smp-title{font-size:42px}}
+
+/* ════ TOPBAR ════ */
+.tb{background:rgba(255,255,255,.025);border-bottom:1px solid var(--border);padding:7px 0;font-size:12px;color:var(--mist)}
+.tb-in{max-width:1280px;margin:0 auto;padding:0 32px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.tb a{color:var(--mist);text-decoration:none}.tb a:hover{color:#fff}
+.tb-l,.tb-r{display:flex;align-items:center;gap:20px}
+.tbi{display:flex;align-items:center;gap:6px}
+
+/* ════ LANG ════ */
+.ls{display:flex;align-items:center;gap:2px;background:var(--w);border:1px solid var(--border);border-radius:var(--rp);padding:3px}
+.lb{padding:5px 13px;border-radius:var(--rp);border:none;background:0;color:var(--mist);font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;letter-spacing:.8px;transition:.2s}
+.lb.on{background:var(--c);color:var(--ink)}
+.lb:hover:not(.on){color:#fff}
+
+/* ════ NAV ════ */
+nav{position:sticky;top:0;z-index:500;background:rgba(8,9,15,.88);backdrop-filter:blur(24px);border-bottom:1px solid var(--border)}
+.nav-in{max-width:1280px;margin:0 auto;padding:0 32px;height:70px;display:flex;align-items:center;gap:20px}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;flex-shrink:0}
+.lm{position:relative;width:38px;height:38px;background:var(--c);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.lm::after{content:'+';position:absolute;top:-6px;right:-6px;width:14px;height:14px;background:var(--c2);border-radius:50%;font-size:10px;font-weight:900;color:var(--ink);display:flex;align-items:center;justify-content:center}
+.lm svg{width:20px;height:20px;color:var(--ink)}
+.ln{font-family:'Bebas Neue',sans-serif;font-size:22px;color:#fff;letter-spacing:2px}
+.ls2{font-size:9px;color:var(--c);letter-spacing:2px;text-transform:uppercase;font-weight:600}
+
+.nl{display:flex;align-items:center;gap:2px;flex:1}
+.nl a{text-decoration:none;color:var(--mist);font-size:13px;font-weight:500;padding:7px 13px;border-radius:10px;transition:.2s;white-space:nowrap}
+.nl a:hover{color:#fff;background:var(--w)}
+.nl a.on{color:var(--c);background:rgba(0,229,255,.07)}
+
+.nr{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.btn-smp{display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:10px;background:0;border:1px solid var(--border);color:var(--mist);font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;transition:.2s;letter-spacing:.3px}
+.btn-smp:hover{border-color:var(--c);color:var(--c)}
+.btn-cta{display:inline-flex;align-items:center;gap:8px;padding:10px 22px;background:var(--c);color:var(--ink);border:none;border-radius:var(--rp);font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;transition:.2s;text-decoration:none}
+.btn-cta:hover{background:#fff;transform:translateY(-1px);box-shadow:0 8px 24px rgba(0,229,255,.3)}
+
+/* ════ HERO ════ */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;position:relative;overflow:hidden}
+.hl{background:var(--ink);padding:80px 60px 80px 80px;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2}
+.hl::after{content:'';position:absolute;top:0;right:0;width:1px;height:100%;background:linear-gradient(to bottom,transparent,var(--c),transparent)}
+.hr{background:linear-gradient(135deg,#000d12,#001a24);padding:72px 56px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.hr::before{content:'';position:absolute;bottom:-100px;right:-100px;width:500px;height:500px;background:radial-gradient(circle,rgba(0,229,255,.1),transparent 70%);pointer-events:none}
+.hr::after{content:'';position:absolute;top:-60px;left:-60px;width:280px;height:280px;background:radial-gradient(circle,rgba(168,255,62,.07),transparent 70%);pointer-events:none}
+
+.eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:26px}
+.eyeline{width:36px;height:2px;background:var(--c)}
+.eyetxt{font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--c)}
+.hero h1{font-family:'Bebas Neue',sans-serif;font-size:88px;line-height:.93;letter-spacing:1px;color:#fff;margin-bottom:26px}
+.hero h1 .dim{-webkit-text-stroke:2px rgba(255,255,255,.35);color:transparent}
+.hero h1 .hi{color:var(--c)}
+.hdesc{font-size:16px;color:var(--mist);line-height:1.75;max-width:400px;margin-bottom:36px}
+.hacts{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:52px}
+.btn-lime{background:var(--c2);color:var(--ink)}
+.btn-lime:hover{background:#caff60;box-shadow:0 8px 24px rgba(168,255,62,.3)}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;padding:10px 22px;background:0;color:var(--mist);border:1px solid var(--wb);border-radius:var(--rp);font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;transition:.2s;text-decoration:none}
+.btn-ghost:hover{border-color:rgba(255,255,255,.3);color:#fff}
+
+.hstats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:16px;overflow:hidden}
+.sb{background:rgba(255,255,255,.025);padding:18px;text-align:center}
+.sn{font-family:'Bebas Neue',sans-serif;font-size:34px;color:var(--c);line-height:1;margin-bottom:4px}
+.sl{font-size:10px;color:var(--mist);letter-spacing:1.5px;text-transform:uppercase}
+
+/* search card */
+.sc{background:#fff;border-radius:28px;padding:30px;box-shadow:0 40px 80px rgba(0,0,0,.4);color:var(--ink);position:relative;z-index:2}
+.sc-title{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:1px;margin-bottom:18px;color:var(--ink)}
+.stabs{display:flex;gap:5px;margin-bottom:18px;flex-wrap:wrap}
+.stab{padding:7px 15px;border-radius:var(--rp);border:1.5px solid #e0e8f0;background:0;color:#64748b;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;transition:.2s;letter-spacing:.3px}
+.stab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.stab:hover:not(.on){border-color:var(--ink);color:var(--ink)}
+.sf{margin-bottom:13px}
+.sf label{display:block;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#94a3b8;margin-bottom:5px}
+.sf select,.sf input{width:100%;padding:10px 13px;border:1.5px solid #e0e8f0;border-radius:10px;font-size:13px;font-family:inherit;color:var(--ink);background:#fff;transition:.2s;appearance:none}
+.sf select:focus,.sf input:focus{outline:none;border-color:var(--c)}
+.sfr{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn-full{width:100%;justify-content:center;padding:12px;font-size:14px}
+
+/* ════ MARQUEE ════ */
+.mq{background:var(--c);padding:13px 0;overflow:hidden;white-space:nowrap}
+.mq-track{display:inline-flex;animation:mqanim 35s linear infinite}
+.mq-item{display:inline-flex;align-items:center;gap:14px;padding:0 28px;font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--ink);letter-spacing:1px}
+.mq-dot{width:6px;height:6px;background:rgba(0,0,0,.25);border-radius:50%;flex-shrink:0}
+@keyframes mqanim{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ════ SECTIONS ════ */
+.sec{padding:88px 32px}
+.sec-alt{background:rgba(255,255,255,.018);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.si{max-width:1280px;margin:0 auto}
+.slabel{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.sli{width:28px;height:2px;background:var(--c)}
+.slt{font-size:10px;font-weight:700;letter-spacing:3px;color:var(--c);text-transform:uppercase}
+.stitle{font-family:'Bebas Neue',sans-serif;font-size:54px;line-height:.98;letter-spacing:1px;margin-bottom:0}
+.stitle .d{color:rgba(255,255,255,.2)}
+.shd{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:36px;gap:20px}
+.lka{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--c);text-decoration:none;padding:8px 16px;border:1px solid rgba(0,229,255,.3);border-radius:var(--rp);transition:.2s;white-space:nowrap}
+.lka:hover{background:rgba(0,229,255,.08)}
+
+/* ── HOW ── */
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.hwc{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:30px 22px;position:relative;overflow:hidden;transition:.3s}
+.hwc:hover{border-color:rgba(0,229,255,.25);transform:translateY(-3px)}
+.hwn{font-family:'Bebas Neue',sans-serif;font-size:90px;color:rgba(0,229,255,.07);line-height:1;position:absolute;top:8px;right:12px;letter-spacing:-3px;pointer-events:none}
+.hwi{width:46px;height:46px;background:rgba(0,229,255,.1);border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:15px}
+.hwt{font-size:15px;font-weight:700;color:#fff;margin-bottom:8px}
+.hwd{font-size:13px;color:var(--mist);line-height:1.65}
+
+/* ── SPECS BENTO ── */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-bottom:11px}
+.bento2{display:grid;grid-template-columns:repeat(5,1fr);gap:11px;margin-bottom:36px}
+.sptile{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:20px 16px;cursor:pointer;transition:.3s;text-decoration:none;display:block}
+.sptile:hover{background:rgba(0,229,255,.06);border-color:rgba(0,229,255,.3);transform:translateY(-3px)}
+.spic{font-size:28px;margin-bottom:11px;display:block}
+.spnm{font-size:13px;font-weight:700;color:#fff;margin-bottom:3px}
+.spcnt{font-size:12px;color:var(--mist)}
+
+/* ── DOCTORS ── */
+.docs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.dc{background:var(--card);border:1px solid var(--border);border-radius:22px;overflow:hidden;transition:.3s;cursor:pointer}
+.dc:hover{border-color:rgba(0,229,255,.3);transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,.4)}
+.dav{height:155px;display:flex;align-items:center;justify-content:center;font-size:58px;position:relative}
+.dav.a1{background:linear-gradient(135deg,#0a1428,#0b2850)}
+.dav.a2{background:linear-gradient(135deg,#140a28,#2d1050)}
+.dav.a3{background:linear-gradient(135deg,#0a1e14,#0f4024)}
+.dav.a4{background:linear-gradient(135deg,#1e140a,#402810)}
+.online-badge{position:absolute;top:11px;right:11px;background:var(--c2);color:var(--ink);font-size:10px;font-weight:700;padding:3px 10px;border-radius:var(--rp);letter-spacing:.3px}
+.di{padding:16px}
+.dn{font-size:14px;font-weight:700;color:#fff;margin-bottom:3px}
+.ds{font-size:12px;color:var(--c);font-weight:600;margin-bottom:12px}
+.dm{display:flex;justify-content:space-between;font-size:12px;color:var(--mist);margin-bottom:12px}
+.dstar{color:#f59e0b}
+.dp{font-size:13px;font-weight:700;padding-top:12px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.dp span{color:var(--mist);font-weight:400;font-size:11px}
+
+/* ── SERVICES ── */
+.sva{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px}
+.svcard{border-radius:26px;padding:34px 30px;position:relative;overflow:hidden;cursor:pointer;transition:transform .3s}
+.svcard:hover{transform:translateY(-4px)}
+.svcard.feat{background:var(--c);color:var(--ink)}
+.svcard.drk{background:var(--card);border:1px solid var(--border);color:#fff}
+.svi{font-size:38px;margin-bottom:18px;display:block}
+.svt{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:1px;margin-bottom:11px}
+.svd{font-size:13px;opacity:.7;line-height:1.65}
+.svcard.feat .svd{color:var(--ink)}
+.svcard.feat .svt{color:var(--ink)}
+.svbg{position:absolute;bottom:-20px;right:12px;font-family:'Bebas Neue',sans-serif;font-size:130px;opacity:.06;color:var(--ink);line-height:1;pointer-events:none}
+.svcard.drk .svbg{color:#fff}
+
+/* ── CLINICS ── */
+.clgs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.clc{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:22px;transition:.3s;cursor:pointer}
+.clc:hover{border-color:rgba(0,229,255,.3);background:rgba(0,229,255,.03)}
+.clh{display:flex;align-items:center;gap:13px;margin-bottom:15px}
+.clic{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.clic.i1{background:rgba(0,229,255,.1)}
+.clic.i2{background:rgba(168,255,62,.1)}
+.clic.i3{background:rgba(255,107,107,.1)}
+.cln{font-size:14px;font-weight:700;color:#fff}
+.clt{font-size:11px;color:var(--mist);margin-top:2px}
+.cltags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.ctag{padding:4px 11px;border-radius:var(--rp);font-size:11px;font-weight:600;letter-spacing:.2px}
+.ctag.op{background:rgba(168,255,62,.1);color:var(--c2)}
+.ctag.h24{background:rgba(255,181,71,.1);color:#ffb547}
+.ctag.nu{background:var(--w);color:var(--mist)}
+.clf{display:flex;justify-content:space-between;align-items:center;padding-top:13px;border-top:1px solid var(--border)}
+.clr{font-size:12px;color:var(--mist)}
+.clr span{color:#f59e0b}
+
+/* filter */
+.frow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.ftag{padding:8px 17px;border-radius:var(--rp);border:1px solid var(--border);background:0;color:var(--mist);font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;transition:.2s;letter-spacing:.2px}
+.ftag:hover,.ftag.on{border-color:var(--c);color:var(--c);background:rgba(0,229,255,.07)}
+
+/* ── CTA STRIP ── */
+.ctas{background:var(--c2);border-radius:30px;padding:52px 60px;display:flex;justify-content:space-between;align-items:center;gap:28px;position:relative;overflow:hidden}
+.ctas::before{content:'SMAC';position:absolute;right:-10px;font-family:'Bebas Neue',sans-serif;font-size:210px;color:rgba(0,0,0,.05);line-height:1;top:50%;transform:translateY(-50%);pointer-events:none;letter-spacing:-5px}
+.ctat h2{font-family:'Bebas Neue',sans-serif;font-size:42px;color:var(--ink);letter-spacing:1px;margin-bottom:7px;line-height:1}
+.ctat p{color:rgba(0,0,0,.55);font-size:14px}
+.ctaacts{display:flex;gap:10px;flex-shrink:0;flex-wrap:wrap}
+.btn-dark{display:inline-flex;align-items:center;gap:8px;padding:12px 26px;background:var(--ink);color:#fff;border:none;border-radius:var(--rp);font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;transition:.2s;text-decoration:none}
+.btn-dark:hover{background:#1a1e2e;transform:translateY(-2px)}
+.btn-olk{display:inline-flex;align-items:center;gap:8px;padding:12px 26px;background:0;color:var(--ink);border:2px solid var(--ink);border-radius:var(--rp);font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;transition:.2s}
+.btn-olk:hover{background:rgba(0,0,0,.08)}
+
+/* ── FOOTER ── */
+footer{background:#0a0c14;border-top:1px solid var(--border);padding:68px 32px 28px}
+.fi{max-width:1280px;margin:0 auto}
+.ftop{display:grid;grid-template-columns:2.5fr 1fr 1fr 1fr;gap:52px;margin-bottom:52px}
+.fdesc{font-size:13px;color:var(--mist);line-height:1.7;margin:15px 0 22px;max-width:270px}
+.fsocs{display:flex;gap:8px}
+.fsoc{width:35px;height:35px;background:var(--w);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--mist);font-size:14px;text-decoration:none;transition:.2s}
+.fsoc:hover{background:var(--c);color:var(--ink)}
+.fc h4{font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--c);margin-bottom:18px}
+.fc ul{list-style:none}
+.fc li{margin-bottom:10px}
+.fc a{color:var(--mist);text-decoration:none;font-size:13px;transition:.2s}
+.fc a:hover{color:#fff}
+.fbot{border-top:1px solid var(--border);padding-top:26px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mist)}
+.fbot a{color:var(--mist);text-decoration:none}.fbot a:hover{color:#fff}
+.fbl{display:flex;gap:18px}
+
+/* ── MODAL ── */
+.mov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:2000;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(14px)}
+.mov.on{display:flex}
+.modal{background:#0f1118;border:1px solid rgba(255,255,255,.09);border-radius:26px;padding:38px;width:100%;max-width:510px;position:relative;animation:sup .32s cubic-bezier(.34,1.56,.64,1);max-height:90vh;overflow-y:auto}
+@keyframes sup{from{opacity:0;transform:translateY(36px) scale(.95)}to{opacity:1;transform:none}}
+.mx{position:absolute;top:17px;right:17px;width:33px;height:33px;background:var(--w);border-radius:50%;border:none;cursor:pointer;font-size:15px;color:#fff;display:flex;align-items:center;justify-content:center;transition:.2s}
+.mx:hover{background:var(--wb)}
+.mt{font-family:'Bebas Neue',sans-serif;font-size:30px;color:#fff;letter-spacing:1px;margin-bottom:4px}
+.ms{font-size:13px;color:var(--mist);margin-bottom:26px}
+.fg{margin-bottom:14px}
+.fg label{display:block;font-size:10px;font-weight:700;letter-spacing:1.5px;color:var(--mist);text-transform:uppercase;margin-bottom:6px}
+.fg input,.fg select,.fg textarea{width:100%;padding:11px 15px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:11px;color:#fff;font-size:14px;font-family:inherit;transition:.2s;resize:vertical}
+.fg input:focus,.fg select:focus,.fg textarea:focus{outline:none;border-color:var(--c);background:rgba(0,229,255,.04)}
+.fg input::placeholder,.fg textarea::placeholder{color:rgba(255,255,255,.22)}
+.fg select option{background:#0f1118}
+.fgr{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.suc{text-align:center;padding:18px 0}
+.sucic{width:78px;height:78px;background:rgba(168,255,62,.1);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:38px;margin:0 auto 22px;border:2px solid rgba(168,255,62,.25)}
+.suc h3{font-family:'Bebas Neue',sans-serif;font-size:30px;color:#fff;letter-spacing:1px;margin-bottom:11px}
+.suc p{font-size:13px;color:var(--mist);line-height:1.65}
+
+/* ── responsive ── */
+@media(max-width:1024px){
+  .hero{grid-template-columns:1fr}
+  .hr{display:none}
+  .hero h1{font-size:66px}
+  .docs{grid-template-columns:1fr 1fr}
+  .bento{grid-template-columns:1fr 1fr}
+  .bento2{grid-template-columns:repeat(3,1fr)}
+  .sva{grid-template-columns:1fr 1fr}
+  .clgs{grid-template-columns:1fr 1fr}
+  .ftop{grid-template-columns:1fr 1fr}
+  .how{grid-template-columns:1fr 1fr}
+  .nl{display:none}
+  .smp-grid{grid-template-columns:1fr 1fr}
+  .ctas{flex-direction:column;text-align:center}
+}
+@media(max-width:600px){
+  .hl{padding:60px 22px}
+  .hero h1{font-size:52px}
+  .stitle{font-size:38px}
+  .sec{padding:60px 20px}
+  .docs,.bento,.bento2,.sva,.clgs,.how{grid-template-columns:1fr}
+  .ctas{padding:36px 26px}
+  .fbot{flex-direction:column;text-align:center}
+  .ftop{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ SITEMAP ═══ -->
+<div id="smp">
+  <div class="smp-head">
+    <div class="smp-title" data-k="sm_title">КАРТА САЙТА</div>
+    <button class="smp-x" onclick="cSmp()">✕</button>
+  </div>
+  <div class="smp-grid">
+    <div class="smp-col">
+      <h3 data-k="sm_c1">Врачи и приём</h3>
+      <ul>
+        <li><a href="#doctors" onclick="cSmp()" data-k="nav_doc">Запись к врачу</a></li>
+        <li><a href="#doctors" onclick="cSmp()" data-k="sp_car">Кардиолог</a></li>
+        <li><a href="#doctors" onclick="cSmp()" data-k="sp_den">Стоматолог</a></li>
+        <li><a href="#doctors" onclick="cSmp()" data-k="sp_neu">Невролог</a></li>
+        <li><a href="#doctors" onclick="cSmp()" data-k="sp_ped">Педиатр</a></li>
+        <li><a href="#doctors" onclick="cSmp()" data-k="sp_gyn">Гинеколог</a></li>
+        <li><a href="#doctors" onclick="cSmp()" data-k="sp_oph">Офтальмолог</a></li>
+        <li><a href="#doctors" onclick="cSmp()" data-k="sp_ort">Ортопед</a></li>
+        <li><a href="#doctors" onclick="cSmp()" data-k="sp_the">Терапевт</a></li>
+      </ul>
+    </div>
+    <div class="smp-col">
+      <h3 data-k="sm_c2">Услуги</h3>
+      <ul>
+        <li><a href="#services" onclick="cSmp()" data-k="svc1">Анализы</a></li>
+        <li><a href="#services" onclick="cSmp()" data-k="svc2">Диагностика</a></li>
+        <li><a href="#services" onclick="cSmp()" data-k="svc3">Лечение</a></li>
+        <li><a href="#services" onclick="cSmp()" data-k="sm_uzi">УЗИ</a></li>
+        <li><a href="#services" onclick="cSmp()" data-k="sm_mri">МРТ</a></li>
+        <li><a href="#services" onclick="cSmp()" data-k="sm_ecg">Эхокардиография</a></li>
+        <li><a href="#services" onclick="cSmp()" data-k="sm_onl">Онлайн консультация</a></li>
+        <li><a href="#services" onclick="cSmp()" data-k="sm_hom">Вызов на дом</a></li>
+      </ul>
+    </div>
+    <div class="smp-col">
+      <h3 data-k="sm_c3">Клиники</h3>
+      <ul>
+        <li><a href="#clinics" onclick="cSmp()" data-k="sm_all_cl">Все клиники</a></li>
+        <li><a href="#clinics" onclick="cSmp()" data-k="f_open">● Открыто сейчас</a></li>
+        <li><a href="#clinics" onclick="cSmp()" data-k="f_24">⏰ Работает 24/7</a></li>
+        <li><a href="#clinics" onclick="cSmp()" data-k="f_onl">📅 Онлайн запись</a></li>
+        <li><a href="#clinics" onclick="cSmp()" data-k="f_wknd">📆 По выходным</a></li>
+        <li><a href="#clinics" onclick="cSmp()" data-k="sm_add">Добавить клинику</a></li>
+        <li><a href="#clinics" onclick="cSmp()" data-k="sm_lab">Лаборатории</a></li>
+        <li><a href="#clinics" onclick="cSmp()" data-k="sm_den_cl">Стоматологии</a></li>
+      </ul>
+    </div>
+    <div class="smp-col">
+      <h3 data-k="sm_c4">О нас</h3>
+      <ul>
+        <li><a href="#" data-k="sm_abt">О компании S.M.A.C</a></li>
+        <li><a href="#how" onclick="cSmp()" data-k="nav_how">Как записаться</a></li>
+        <li><a href="#" data-k="sm_promo">Акции и скидки</a></li>
+        <li><a href="#" data-k="sm_app">Мобильное приложение</a></li>
+        <li><a href="#" data-k="sm_rev">Отзывы</a></li>
+        <li><a href="#" data-k="sm_part">Партнёрам</a></li>
+        <li><a href="#" data-k="sm_prv">Конфиденциальность</a></li>
+        <li><a href="#" data-k="sm_trm">Условия использования</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ TOPBAR ═══ -->
+<div class="tb">
+  <div class="tb-in">
+    <div class="tb-l">
+      <span class="tbi">
+        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+        <span data-k="city">г. Самарканд</span>
+      </span>
+      <span class="tbi">
+        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        <a href="tel:+998662390000">+998 66 239-00-00</a>
+      </span>
+    </div>
+    <div class="tb-r">
+      <span data-k="hours">Пн–Вс: 08:00–22:00</span>
+      <div class="ls">
+        <button class="lb on" onclick="setL('ru')">РУ</button>
+        <button class="lb" onclick="setL('uz')">UZ</button>
+        <button class="lb" onclick="setL('en')">EN</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ NAV ═══ -->
+<nav>
+  <div class="nav-in">
+    <a href="#" class="logo">
+      <div class="lm">
+        <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+      </div>
+      <div>
+        <div class="ln">S.M.A.C</div>
+        <div class="ls2">Smart Medical Care</div>
+      </div>
+    </a>
+    <div class="nl">
+      <a href="#doctors" class="on" data-k="nav_doc">Врачи</a>
+      <a href="#services" data-k="nav_an">Анализы</a>
+      <a href="#services" data-k="nav_dg">Диагностика</a>
+      <a href="#services" data-k="nav_sv">Услуги</a>
+      <a href="#clinics" data-k="nav_cl">Клиники</a>
+      <a href="#how" data-k="nav_how">Как записаться</a>
+    </div>
+    <div class="nr">
+      <button class="btn-smp" onclick="oSmp()">
+        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        <span data-k="nav_smp">Карта сайта</span>
+      </button>
+      <button class="btn-cta" onclick="oMod()" data-k="nav_book">Записаться →</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hl">
+    <div class="eyebrow"><span class="eyeline"></span><span class="eyetxt" data-k="h_eye">Самарканд · Узбекистан</span></div>
+    <h1><span data-k="h1a">УМНАЯ</span><br><span class="dim" data-k="h1b">МЕДИЦИНА</span><br><span class="hi" data-k="h1c">САМАРКАНДА</span></h1>
+    <p class="hdesc" data-k="h_desc">S.M.A.C объединяет лучших врачей и клиники Самарканда. Онлайн-запись за 2 минуты. Умно. Быстро. Надёжно.</p>
+    <div class="hacts">
+      <button class="btn-cta btn-lime" onclick="oMod()" style="padding:13px 28px;font-size:15px" data-k="h_book">Записаться к врачу</button>
+      <a href="#doctors" class="btn-ghost" style="padding:13px 24px;font-size:15px" data-k="h_find">Найти врача ↓</a>
+    </div>
+    <div class="hstats">
+      <div class="sb"><div class="sn">1000+</div><div class="sl" data-k="st_doc">Врачей</div></div>
+      <div class="sb"><div class="sn">230+</div><div class="sl" data-k="st_cl">Клиник</div></div>
+      <div class="sb"><div class="sn">4.9★</div><div class="sl" data-k="st_rt">Рейтинг</div></div>
+    </div>
+  </div>
+  <div class="hr">
+    <div class="sc">
+      <div class="sc-title" data-k="src_t">НАЙТИ ВРАЧА</div>
+      <div class="stabs">
+        <button class="stab on" data-k="tb1">Врач</button>
+        <button class="stab" data-k="tb2">Клиника</button>
+        <button class="stab" data-k="tb3">Услуга</button>
+        <button class="stab" data-k="tb4">Анализ</button>
+      </div>
+      <div class="sf">
+        <label data-k="lbl_sp">Специализация</label>
+        <select>
+          <option data-k="sp_ph">— Выберите специалиста —</option>
+          <option data-k="sp_car">Кардиолог</option>
+          <option data-k="sp_the">Терапевт</option>
+          <option data-k="sp_den">Стоматолог</option>
+          <option data-k="sp_neu">Невролог</option>
+          <option data-k="sp_ped">Педиатр</option>
+          <option data-k="sp_gyn">Гинеколог</option>
+          <option data-k="sp_oph">Офтальмолог</option>
+        </select>
+      </div>
+      <div class="sfr">
+        <div class="sf"><label data-k="lbl_dt">Дата</label><input type="date" id="sd"></div>
+        <div class="sf">
+          <label data-k="lbl_ds">Район</label>
+          <select>
+            <option data-k="all_c">Весь Самарканд</option>
+            <option>Регистан</option><option>Сиаб</option><option>Учтепа</option><option>Нурабад</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn-cta btn-full" onclick="oMod()" data-k="src_btn">Найти и записаться →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MARQUEE ═══ -->
+<div class="mq"><div class="mq-track" id="mqt"></div></div>
+
+<!-- ═══ HOW IT WORKS ═══ -->
+<section class="sec" id="how">
+  <div class="si">
+    <div class="shd">
+      <div>
+        <div class="slabel"><span class="sli"></span><span class="slt" data-k="hw_lbl">Процесс</span></div>
+        <h2 class="stitle"><span data-k="hw_t1">КАК ЭТО </span><span class="d" data-k="hw_t2">РАБОТАЕТ</span></h2>
+      </div>
+    </div>
+    <div class="how">
+      <div class="hwc"><div class="hwn">01</div><div class="hwi">🔍</div><div class="hwt" data-k="s1t">Выберите врача</div><div class="hwd" data-k="s1d">Найдите специалиста по специализации, рейтингу или клинике. Более 60 специальностей.</div></div>
+      <div class="hwc"><div class="hwn">02</div><div class="hwi">📅</div><div class="hwt" data-k="s2t">Выберите время</div><div class="hwd" data-k="s2d">Свободные слоты в реальном времени. Удобная дата и час приёма.</div></div>
+      <div class="hwc"><div class="hwn">03</div><div class="hwi">✍️</div><div class="hwt" data-k="s3t">Заполните форму</div><div class="hwd" data-k="s3d">Короткая форма — 1 минута. Подтверждение придёт на ваш телефон по SMS.</div></div>
+      <div class="hwc"><div class="hwn">04</div><div class="hwi">🏥</div><div class="hwt" data-k="s4t">Приходите на приём</div><div class="hwd" data-k="s4d">Напоминание за 1 час. Врач уже готов принять вас.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ DOCTORS ═══ -->
+<section class="sec sec-alt" id="doctors">
+  <div class="si">
+    <div class="shd">
+      <div>
+        <div class="slabel"><span class="sli"></span><span class="slt" data-k="doc_lbl">Специалисты</span></div>
+        <h2 class="stitle"><span data-k="doc_t1">ВРАЧИ </span><span class="d" data-k="doc_t2">SMAC</span></h2>
+      </div>
+      <a href="#" class="lka" data-k="doc_all">Все врачи</a>
+    </div>
+    <div class="bento">
+      <a href="#" class="sptile"><span class="spic">❤️</span><div class="spnm" data-k="sp_car">Кардиолог</div><div class="spcnt">47 <span data-k="doc_cnt">врачей</span></div></a>
+      <a href="#" class="sptile"><span class="spic">🦷</span><div class="spnm" data-k="sp_den">Стоматолог</div><div class="spcnt">89 <span data-k="doc_cnt">врачей</span></div></a>
+      <a href="#" class="sptile"><span class="spic">🧠</span><div class="spnm" data-k="sp_neu">Невролог</div><div class="spcnt">31 <span data-k="doc_cnt">врачей</span></div></a>
+      <a href="#" class="sptile"><span class="spic">👶</span><div class="spnm" data-k="sp_ped">Педиатр</div><div class="spcnt">65 <span data-k="doc_cnt">врачей</span></div></a>
+    </div>
+    <div class="bento2">
+      <a href="#" class="sptile"><span class="spic">👁️</span><div class="spnm" data-k="sp_oph">Офтальмолог</div><div class="spcnt">28 <span data-k="doc_cnt">врачей</span></div></a>
+      <a href="#" class="sptile"><span class="spic">🦴</span><div class="spnm" data-k="sp_ort">Ортопед</div><div class="spcnt">22 <span data-k="doc_cnt">врачей</span></div></a>
+      <a href="#" class="sptile"><span class="spic">🩺</span><div class="spnm" data-k="sp_the">Терапевт</div><div class="spcnt">112 <span data-k="doc_cnt">врачей</span></div></a>
+      <a href="#" class="sptile"><span class="spic">🫁</span><div class="spnm" data-k="sp_pul">Пульмонолог</div><div class="spcnt">19 <span data-k="doc_cnt">врачей</span></div></a>
+      <a href="#" class="sptile"><span class="spic">🩻</span><div class="spnm" data-k="sp_sur">Хирург</div><div class="spcnt">35 <span data-k="doc_cnt">врачей</span></div></a>
+    </div>
+    <div class="docs">
+      <div class="dc" onclick="oModD('Акрамов Б.Ш.','sp_car')">
+        <div class="dav a1">👨‍⚕️<span class="online-badge" data-k="onl">Онлайн</span></div>
+        <div class="di"><div class="dn">Акрамов Б.Ш.</div><div class="ds" data-k="sp_car">Кардиолог</div><div class="dm"><span class="dstar">★★★★★</span><span>4.9 · 128 <span data-k="rev">отзывов</span></span></div><div class="dp">150 000 <span>сум / <span data-k="appt">приём</span></span></div></div>
+      </div>
+      <div class="dc" onclick="oModD('Юсупова М.Р.','sp_neu')">
+        <div class="dav a2">👩‍⚕️</div>
+        <div class="di"><div class="dn">Юсупова М.Р.</div><div class="ds" data-k="sp_neu">Невролог</div><div class="dm"><span class="dstar">★★★★★</span><span>4.8 · 94 <span data-k="rev">отзывов</span></span></div><div class="dp">120 000 <span>сум / <span data-k="appt">приём</span></span></div></div>
+      </div>
+      <div class="dc" onclick="oModD('Хасанов С.У.','sp_den')">
+        <div class="dav a3">👨‍⚕️<span class="online-badge" data-k="onl">Онлайн</span></div>
+        <div class="di"><div class="dn">Хасанов С.У.</div><div class="ds" data-k="sp_den">Стоматолог</div><div class="dm"><span class="dstar">★★★★★</span><span>5.0 · 210 <span data-k="rev">отзывов</span></span></div><div class="dp">100 000 <span>сум / <span data-k="appt">приём</span></span></div></div>
+      </div>
+      <div class="dc" onclick="oModD('Саидова Н.А.','sp_ped')">
+        <div class="dav a4">👩‍⚕️</div>
+        <div class="di"><div class="dn">Саидова Н.А.</div><div class="ds" data-k="sp_ped">Педиатр</div><div class="dm"><span class="dstar">★★★★★</span><span>4.9 · 176 <span data-k="rev">отзывов</span></span></div><div class="dp">130 000 <span>сум / <span data-k="appt">приём</span></span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SERVICES ═══ -->
+<section class="sec" id="services">
+  <div class="si">
+    <div class="shd">
+      <div>
+        <div class="slabel"><span class="sli"></span><span class="slt" data-k="sv_lbl">Что мы предлагаем</span></div>
+        <h2 class="stitle"><span data-k="sv_t1">МЕД. </span><span class="d" data-k="sv_t2">УСЛУГИ</span></h2>
+      </div>
+      <a href="#" class="lka" data-k="sv_all">Все услуги</a>
+    </div>
+    <div class="sva">
+      <div class="svcard feat" onclick="oMod()"><span class="svi">🧪</span><div class="svt" data-k="svc1">АНАЛИЗЫ</div><p class="svd" data-k="svc1d">ОАК, биохимия, гормоны, ПЦР, иммунология и более 500 видов лабораторных исследований. Результаты онлайн.</p><div class="svbg">01</div></div>
+      <div class="svcard drk" onclick="oMod()"><span class="svi">🔬</span><div class="svt" data-k="svc2">ДИАГНОСТИКА</div><p class="svd" data-k="svc2d">УЗИ, МРТ, КТ, рентген, эхокардиография, УЗДГ сосудов.</p><div class="svbg">02</div></div>
+      <div class="svcard drk" onclick="oMod()"><span class="svi">💊</span><div class="svt" data-k="svc3">ЛЕЧЕНИЕ</div><p class="svd" data-k="svc3d">Консультации, процедуры, физиотерапия и операции.</p><div class="svbg">03</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CLINICS ═══ -->
+<section class="sec sec-alt" id="clinics">
+  <div class="si">
+    <div class="shd">
+      <div>
+        <div class="slabel"><span class="sli"></span><span class="slt" data-k="cl_lbl">Самарканд</span></div>
+        <h2 class="stitle"><span data-k="cl_t1">КЛИНИКИ </span><span class="d" data-k="cl_t2">ГОРОДА</span></h2>
+      </div>
+      <a href="#" class="lka" data-k="cl_all">Все клиники</a>
+    </div>
+    <div class="frow">
+      <button class="ftag on" data-k="f_open">● Открыто сейчас</button>
+      <button class="ftag" data-k="f_24">⏰ Работает 24/7</button>
+      <button class="ftag" data-k="f_onl">📅 Онлайн запись</button>
+      <button class="ftag" data-k="f_wknd">📆 По выходным</button>
+    </div>
+    <div class="clgs">
+      <div class="clc">
+        <div class="clh"><div class="clic i1">🏥</div><div><div class="cln">MDS Servis</div><div class="clt" data-k="cl1t">Многопрофильный медцентр</div></div></div>
+        <div class="cltags"><span class="ctag op" data-k="op_now">● Открыто</span><span class="ctag nu">УЗИ</span><span class="ctag nu">МРТ</span><span class="ctag nu">Lab</span></div>
+        <div class="clf"><span class="clr"><span>★</span> 4.8 · 342 <span data-k="rev">отзывов</span></span><button class="btn-cta" style="padding:7px 15px;font-size:12px" onclick="oMod()" data-k="bk_sm">Записаться</button></div>
+      </div>
+      <div class="clc">
+        <div class="clh"><div class="clic i2">🏨</div><div><div class="cln">Hayat Medical Centre</div><div class="clt" data-k="cl2t">Частная клиника премиум</div></div></div>
+        <div class="cltags"><span class="ctag h24" data-k="h24">⏰ 24/7</span><span class="ctag nu" data-k="sp_car_s">Кардио</span><span class="ctag nu" data-k="surg">Хирургия</span></div>
+        <div class="clf"><span class="clr"><span>★</span> 4.9 · 521 <span data-k="rev">отзывов</span></span><button class="btn-cta" style="padding:7px 15px;font-size:12px" onclick="oMod()" data-k="bk_sm">Записаться</button></div>
+      </div>
+      <div class="clc">
+        <div class="clh"><div class="clic i3">🧬</div><div><div class="cln">Swiss Lab</div><div class="clt" data-k="cl3t">Лаборатория и диагностика</div></div></div>
+        <div class="cltags"><span class="ctag op" data-k="op_now">● Открыто</span><span class="ctag nu" data-k="svc1">Анализы</span><span class="ctag nu">ПЦР</span></div>
+        <div class="clf"><span class="clr"><span>★</span> 4.7 · 189 <span data-k="rev">отзывов</span></span><button class="btn-cta" style="padding:7px 15px;font-size:12px" onclick="oMod()" data-k="bk_sm">Записаться</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA ═══ -->
+<section class="sec">
+  <div class="si">
+    <div class="ctas">
+      <div class="ctat"><h2 data-k="cta_t">ЗАПИШИТЕСЬ ПРЯМО СЕЙЧАС</h2><p data-k="cta_d">Онлайн запись 24/7. Подтверждение за 5 минут. Напоминание в SMS.</p></div>
+      <div class="ctaacts">
+        <button class="btn-dark" onclick="oMod()" data-k="h_book">Записаться к врачу</button>
+        <a href="tel:+998662390000" class="btn-olk" data-k="call">📞 Позвонить</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="fi">
+    <div class="ftop">
+      <div>
+        <a href="#" class="logo"><div class="lm"><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div><div><div class="ln">S.M.A.C</div><div class="ls2">Smart Medical Advanced Care</div></div></a>
+        <p class="fdesc" data-k="ft_desc">Умная платформа для записи к врачам Самарканда. Более 1000 врачей и 230 клиник. Запись онлайн 24/7.</p>
+        <div class="fsocs"><a href="#" class="fsoc">📱</a><a href="#" class="fsoc">✈️</a><a href="#" class="fsoc">📘</a><a href="#" class="fsoc">📷</a></div>
+      </div>
+      <div class="fc">
+        <h4 data-k="fc1">Услуги</h4>
+        <ul>
+          <li><a href="#doctors" data-k="nav_doc">Приём к врачу</a></li>
+          <li><a href="#services" data-k="svc1">Анализы</a></li>
+          <li><a href="#services" data-k="svc2">Диагностика</a></li>
+          <li><a href="#" data-k="sm_onl">Онлайн консультация</a></li>
+          <li><a href="#" data-k="sm_hom">Вызов на дом</a></li>
+        </ul>
+      </div>
+      <div class="fc">
+        <h4 data-k="fc2">Клиники</h4>
+        <ul>
+          <li><a href="#clinics" data-k="sm_all_cl">Все клиники</a></li>
+          <li><a href="#clinics" data-k="f_open">Открыто сейчас</a></li>
+          <li><a href="#clinics" data-k="f_24">Работает 24/7</a></li>
+          <li><a href="#" data-k="sm_add">Добавить клинику</a></li>
+          <li><a href="#" data-k="sm_promo">Акции</a></li>
+        </ul>
+      </div>
+      <div class="fc">
+        <h4 data-k="fc3">Контакты</h4>
+        <ul>
+          <li><a href="#">📍 <span data-k="addr">ул. Регистан 12, Самарканд</span></a></li>
+          <li><a href="tel:+998662390000">📞 +998 66 239-00-00</a></li>
+          <li><a href="mailto:info@smac.uz">✉️ info@smac.uz</a></li>
+          <li><a href="#" data-k="sm_abt">О компании</a></li>
+          <li><a href="#" onclick="oSmp();return false" data-k="nav_smp">Карта сайта</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fbot">
+      <span>© 2025 S.M.A.C — Smart Medical Advanced Care</span>
+      <span><span data-k="city">г. Самарканд</span>, Uzbekistan</span>
+      <div class="fbl">
+        <a href="#" data-k="sm_prv">Конфиденциальность</a>
+        <a href="#" data-k="sm_trm">Условия</a>
+        <a href="#" onclick="oSmp();return false" data-k="nav_smp">Карта сайта</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══ MODAL ═══ -->
+<div class="mov" id="mov" onclick="hOvl(event)">
+  <div class="modal">
+    <button class="mx" onclick="cMod()">✕</button>
+    <div id="fst">
+      <div class="mt" data-k="m_t">ЗАПИСЬ К ВРАЧУ</div>
+      <p class="ms" id="msub" data-k="m_s">Заполните форму — подтверждение придёт по SMS</p>
+      <div class="fg"><label data-k="lbl_sp">Специализация</label>
+        <select id="msp">
+          <option data-k="sp_ph">— Выберите специалиста —</option>
+          <option data-k="sp_car">Кардиолог</option><option data-k="sp_the">Терапевт</option>
+          <option data-k="sp_den">Стоматолог</option><option data-k="sp_neu">Невролог</option>
+          <option data-k="sp_ped">Педиатр</option><option data-k="sp_gyn">Гинеколог</option>
+          <option data-k="sp_oph">Офтальмолог</option><option data-k="sp_ort">Ортопед</option>
+          <option data-k="sp_pul">Пульмонолог</option>
+        </select>
+      </div>
+      <div class="fg"><label data-k="lb_nm">Ваше имя</label><input type="text" id="mn" data-ph="ph_nm" placeholder="Фамилия Имя Отчество"></div>
+      <div class="fgr">
+        <div class="fg"><label data-k="lb_ph">Телефон</label><input type="tel" id="mp" placeholder="+998 __ ___ __ __"></div>
+        <div class="fg"><label data-k="lb_bd">Дата рождения</label><input type="date" id="mb"></div>
+      </div>
+      <div class="fgr">
+        <div class="fg"><label data-k="lb_dt">Дата приёма</label><input type="date" id="mad"></div>
+        <div class="fg"><label data-k="lb_tm">Время</label>
+          <select>
+            <option>08:00 – 09:00</option><option>09:00 – 10:00</option><option>10:00 – 11:00</option>
+            <option>11:00 – 12:00</option><option>14:00 – 15:00</option><option>15:00 – 16:00</option>
+            <option>16:00 – 17:00</option><option>17:00 – 18:00</option>
+          </select>
+        </div>
+      </div>
+      <div class="fg"><label data-k="lb_cm">Комментарий</label><textarea rows="3" data-ph="ph_cm" placeholder="Опишите симптомы..."></textarea></div>
+      <button class="btn-cta btn-full" onclick="subm()" data-k="m_btn">Подтвердить запись →</button>
+    </div>
+    <div id="sst" class="suc" style="display:none">
+      <div class="sucic">✅</div>
+      <h3 data-k="sc_t">ЗАПИСЬ ПРИНЯТА!</h3>
+      <p data-k="sc_d">Подтверждение придёт на ваш номер телефона в течение нескольких минут.</p>
+      <p style="margin-top:12px;font-size:13px;color:var(--mist)">+998 66 239-00-00</p>
+      <button class="btn-cta" style="margin-top:22px;padding:12px 32px" onclick="cMod()" data-k="sc_cl">Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ════ TRANSLATIONS ════
+const T={
+ru:{
+  city:'г. Самарканд',hours:'Пн–Вс: 08:00–22:00',
+  nav_doc:'Врачи',nav_an:'Анализы',nav_dg:'Диагностика',nav_sv:'Услуги',nav_cl:'Клиники',nav_how:'Как записаться',
+  nav_smp:'Карта сайта',nav_book:'Записаться →',
+  h_eye:'Самарканд · Узбекистан',
+  h1a:'УМНАЯ',h1b:'МЕДИЦИНА',h1c:'САМАРКАНДА',
+  h_desc:'S.M.A.C объединяет лучших врачей и клиники Самарканда. Онлайн-запись за 2 минуты. Умно. Быстро. Надёжно.',
+  h_book:'Записаться к врачу',h_find:'Найти врача ↓',
+  st_doc:'Врачей',st_cl:'Клиник',st_rt:'Рейтинг',
+  src_t:'НАЙТИ ВРАЧА',tb1:'Врач',tb2:'Клиника',tb3:'Услуга',tb4:'Анализ',
+  lbl_sp:'Специализация',sp_ph:'— Выберите специалиста —',
+  lbl_dt:'Дата',lbl_ds:'Район',all_c:'Весь Самарканд',src_btn:'Найти и записаться →',
+  hw_lbl:'Процесс',hw_t1:'КАК ЭТО ',hw_t2:'РАБОТАЕТ',
+  s1t:'Выберите врача',s1d:'Найдите специалиста по специализации, рейтингу или клинике. Более 60 специальностей.',
+  s2t:'Выберите время',s2d:'Свободные слоты в реальном времени. Удобная дата и час приёма.',
+  s3t:'Заполните форму',s3d:'Короткая форма — 1 минута. Подтверждение придёт по SMS.',
+  s4t:'Приходите на приём',s4d:'Напоминание за 1 час. Врач уже готов принять вас.',
+  doc_lbl:'Специалисты',doc_t1:'ВРАЧИ ',doc_t2:'SMAC',doc_all:'Все врачи',
+  sp_car:'Кардиолог',sp_den:'Стоматолог',sp_neu:'Невролог',sp_ped:'Педиатр',
+  sp_oph:'Офтальмолог',sp_ort:'Ортопед',sp_the:'Терапевт',sp_pul:'Пульмонолог',
+  sp_sur:'Хирург',sp_gyn:'Гинеколог',sp_urol:'Уролог',
+  doc_cnt:'врачей',onl:'Онлайн',rev:'отзывов',appt:'приём',
+  sv_lbl:'Что мы предлагаем',sv_t1:'МЕД. ',sv_t2:'УСЛУГИ',sv_all:'Все услуги',
+  svc1:'Анализы',svc1d:'ОАК, биохимия, гормоны, ПЦР, иммунология и более 500 видов лабораторных исследований. Результаты онлайн.',
+  svc2:'Диагностика',svc2d:'УЗИ, МРТ, КТ, рентген, эхокардиография, УЗДГ сосудов.',
+  svc3:'Лечение',svc3d:'Консультации, процедуры, физиотерапия и операции.',
+  cl_lbl:'Самарканд',cl_t1:'КЛИНИКИ ',cl_t2:'ГОРОДА',cl_all:'Все клиники',
+  f_open:'● Открыто сейчас',f_24:'⏰ Работает 24/7',f_onl:'📅 Онлайн запись',f_wknd:'📆 По выходным',
+  cl1t:'Многопрофильный медцентр',cl2t:'Частная клиника премиум',cl3t:'Лаборатория и диагностика',
+  op_now:'● Открыто',h24:'⏰ 24/7',sp_car_s:'Кардио',surg:'Хирургия',bk_sm:'Записаться',
+  cta_t:'ЗАПИШИТЕСЬ ПРЯМО СЕЙЧАС',cta_d:'Онлайн запись 24/7. Подтверждение за 5 минут. Напоминание в SMS.',
+  call:'📞 Позвонить',
+  ft_desc:'Умная платформа для записи к врачам Самарканда. Более 1000 врачей и 230 клиник. Запись онлайн 24/7.',
+  fc1:'Услуги',fc2:'Клиники',fc3:'Контакты',
+  sm_onl:'Онлайн консультация',sm_hom:'Вызов на дом',sm_all_cl:'Все клиники',
+  sm_add:'Добавить клинику',sm_promo:'Акции',addr:'ул. Регистан 12, Самарканд',
+  sm_abt:'О компании',sm_prv:'Конфиденциальность',sm_trm:'Условия',
+  sm_title:'КАРТА САЙТА',sm_c1:'Врачи и приём',sm_c2:'Услуги',sm_c3:'Клиники',sm_c4:'О нас',
+  sm_uzi:'УЗИ',sm_mri:'МРТ',sm_ecg:'Эхокардиография',sm_rev:'Отзывы',
+  sm_part:'Партнёрам',sm_lab:'Лаборатории',sm_den_cl:'Стоматологии',sm_app:'Мобильное приложение',
+  m_t:'ЗАПИСЬ К ВРАЧУ',m_s:'Заполните форму — подтверждение придёт по SMS',
+  lb_nm:'Ваше имя',ph_nm:'Фамилия Имя Отчество',lb_ph:'Телефон',lb_bd:'Дата рождения',
+  lb_dt:'Дата приёма',lb_tm:'Время',lb_cm:'Комментарий',ph_cm:'Опишите симптомы или причину обращения...',
+  m_btn:'Подтвердить запись →',sc_t:'ЗАПИСЬ ПРИНЯТА!',
+  sc_d:'Подтверждение придёт на ваш номер телефона в течение нескольких минут.',sc_cl:'Закрыть',
+  mq:['Кардиология','Стоматология','Неврология','Педиатрия','Диагностика','УЗИ','МРТ','Лаборатория','Офтальмология','Хирургия']
+},
+uz:{
+  city:'Samarqand sh.',hours:'Du–Ya: 08:00–22:00',
+  nav_doc:'Shifokorlar',nav_an:'Tahlillar',nav_dg:'Diagnostika',nav_sv:'Xizmatlar',nav_cl:'Klinikalar',nav_how:'Qanday yozilish',
+  nav_smp:'Sayt xaritasi',nav_book:'Yozilish →',
+  h_eye:'Samarqand · O\'zbekiston',
+  h1a:'AQLLI',h1b:'TIBBIYOT',h1c:'SAMARQAND',
+  h_desc:'S.M.A.C Samarqandning eng yaxshi shifokorlari va klinikalarini birlashtiradi. 2 daqiqada onlayn yozilish. Aqlli. Tez. Ishonchli.',
+  h_book:'Shifokorga yozilish',h_find:'Shifokor topish ↓',
+  st_doc:'Shifokor',st_cl:'Klinika',st_rt:'Reyting',
+  src_t:'SHIFOKOR TOPISH',tb1:'Shifokor',tb2:'Klinika',tb3:'Xizmat',tb4:'Tahlil',
+  lbl_sp:'Mutaxassislik',sp_ph:'— Mutaxassis tanlang —',
+  lbl_dt:'Sana',lbl_ds:'Tuman',all_c:'Butun Samarqand',src_btn:'Topish va yozilish →',
+  hw_lbl:'Jarayon',hw_t1:'QANDAY ',hw_t2:'ISHLAYDI',
+  s1t:'Shifokor tanlang',s1d:'Mutaxassislik, reyting yoki klinika bo\'yicha mutaxassis toping. 60+ mutaxassislik.',
+  s2t:'Vaqt tanlang',s2d:'Bo\'sh vaqtlarni real vaqtda ko\'ring. Qulay sana va soat.',
+  s3t:'Formani to\'ldiring',s3d:'Qisqa forma — 1 daqiqa. SMS orqali tasdiqlash keladi.',
+  s4t:'Qabulga keling',s4d:'1 soat oldin eslatma. Shifokor tashrif haqida biladi.',
+  doc_lbl:'Mutaxassislar',doc_t1:'SMAC ',doc_t2:'SHIFOKROLAR',doc_all:'Barcha shifokorlar',
+  sp_car:'Kardiolog',sp_den:'Stomatolog',sp_neu:'Nevrolog',sp_ped:'Pediatr',
+  sp_oph:'Oftalmolog',sp_ort:'Ortoped',sp_the:'Terapevt',sp_pul:'Pulmonolog',
+  sp_sur:'Xirurg',sp_gyn:'Ginekolog',sp_urol:'Urolog',
+  doc_cnt:'shifokor',onl:'Onlayn',rev:'sharh',appt:'qabul',
+  sv_lbl:'Nima taklif etamiz',sv_t1:'TIBBIY ',sv_t2:'XIZMATLAR',sv_all:'Barcha xizmatlar',
+  svc1:'Tahlillar',svc1d:'UAQ, biokimyo, gormonlar, PZR va 500+ turdagi tadqiqotlar. Natijalar onlayn.',
+  svc2:'Diagnostika',svc2d:'UZI, MRT, KT, rentgen, exokardiografiya, UZDG.',
+  svc3:'Davolash',svc3d:'Konsultatsiya, muolajalar, fizioterapiya va operatsiyalar.',
+  cl_lbl:'Samarqand',cl_t1:'SHAHAR ',cl_t2:'KLINALARI',cl_all:'Barcha klinikalar',
+  f_open:'● Hozir ochiq',f_24:'⏰ 24/7 ishlaydi',f_onl:'📅 Onlayn yozilish',f_wknd:'📆 Dam olish kunlari',
+  cl1t:'Ko\'p profilli tibbiy markaz',cl2t:'Premium xususiy klinika',cl3t:'Laboratoriya va diagnostika',
+  op_now:'● Ochiq',h24:'⏰ 24/7',sp_car_s:'Kardio',surg:'Xirurgiya',bk_sm:'Yozilish',
+  cta_t:'HOZIROQ YOZILING',cta_d:'Onlayn yozilish 24/7. 5 daqiqa ichida tasdiqlash. SMS eslatma.',
+  call:'📞 Qo\'ng\'iroq',
+  ft_desc:'Samarqand shifokorlariga yozilish uchun aqlli platforma. 1000+ shifokor va 230+ klinika.',
+  fc1:'Xizmatlar',fc2:'Klinikalar',fc3:'Aloqa',
+  sm_onl:'Onlayn konsultatsiya',sm_hom:'Uyga shifokor',sm_all_cl:'Barcha klinikalar',
+  sm_add:'Klinika qo\'shish',sm_promo:'Aksiyalar',addr:'Registon ko\'ch. 12, Samarqand',
+  sm_abt:'Kompaniya haqida',sm_prv:'Maxfiylik',sm_trm:'Shartlar',
+  sm_title:'SAYT XARITASI',sm_c1:'Shifokorlar',sm_c2:'Xizmatlar',sm_c3:'Klinikalar',sm_c4:'Biz haqimizda',
+  sm_uzi:'UZI',sm_mri:'MRT',sm_ecg:'Exokardiografiya',sm_rev:'Sharhlar',
+  sm_part:'Hamkorlar',sm_lab:'Laboratoriyalar',sm_den_cl:'Stomatologiyalar',sm_app:'Mobil ilova',
+  m_t:'SHIFOKORGA YOZILISH',m_s:'Formani to\'ldiring — SMS orqali tasdiqlanadi',
+  lb_nm:'Ismingiz',ph_nm:'Familiya Ism Otasining ismi',lb_ph:'Telefon',lb_bd:'Tug\'ilgan sana',
+  lb_dt:'Qabul sanasi',lb_tm:'Vaqt',lb_cm:'Izoh',ph_cm:'Simptomlar yoki murojaat sababini yozing...',
+  m_btn:'Yozilishni tasdiqlash →',sc_t:'YOZILISH QABUL QILINDI!',
+  sc_d:'Bir necha daqiqa ichida telefon raqamingizga tasdiqlash keladi.',sc_cl:'Yopish',
+  mq:['Kardiologiya','Stomatologiya','Nevrologiya','Pediatriya','Diagnostika','UZI','MRT','Laboratoriya','Oftalmologiya','Xirurgiya']
+},
+en:{
+  city:'Samarkand',hours:'Mon–Sun: 08:00–22:00',
+  nav_doc:'Doctors',nav_an:'Lab Tests',nav_dg:'Diagnostics',nav_sv:'Services',nav_cl:'Clinics',nav_how:'How to Book',
+  nav_smp:'Site Map',nav_book:'Book Now →',
+  h_eye:'Samarkand · Uzbekistan',
+  h1a:'SMART',h1b:'MEDICINE',h1c:'SAMARKAND',
+  h_desc:'S.M.A.C connects you with the best doctors and clinics in Samarkand. Book online in 2 minutes. Smart. Fast. Reliable.',
+  h_book:'Book a Doctor',h_find:'Find a Doctor ↓',
+  st_doc:'Doctors',st_cl:'Clinics',st_rt:'Rating',
+  src_t:'FIND A DOCTOR',tb1:'Doctor',tb2:'Clinic',tb3:'Service',tb4:'Lab Test',
+  lbl_sp:'Specialization',sp_ph:'— Choose a specialist —',
+  lbl_dt:'Date',lbl_ds:'District',all_c:'All Samarkand',src_btn:'Find & Book →',
+  hw_lbl:'Process',hw_t1:'HOW IT ',hw_t2:'WORKS',
+  s1t:'Choose a Doctor',s1d:'Find a specialist by specialty, rating, or clinic. Over 60 specializations.',
+  s2t:'Pick a Time',s2d:'See real-time availability. Choose a convenient date and hour.',
+  s3t:'Fill the Form',s3d:'Quick form — 1 minute. Confirmation arrives via SMS.',
+  s4t:'Visit Your Doctor',s4d:'Reminder 1 hour before. Your doctor is ready for your visit.',
+  doc_lbl:'Specialists',doc_t1:'SMAC ',doc_t2:'DOCTORS',doc_all:'All Doctors',
+  sp_car:'Cardiologist',sp_den:'Dentist',sp_neu:'Neurologist',sp_ped:'Pediatrician',
+  sp_oph:'Ophthalmologist',sp_ort:'Orthopedist',sp_the:'Therapist',sp_pul:'Pulmonologist',
+  sp_sur:'Surgeon',sp_gyn:'Gynecologist',sp_urol:'Urologist',
+  doc_cnt:'doctors',onl:'Online',rev:'reviews',appt:'visit',
+  sv_lbl:'What We Offer',sv_t1:'MED. ',sv_t2:'SERVICES',sv_all:'All Services',
+  svc1:'Lab Tests',svc1d:'CBC, biochemistry, hormones, PCR, immunology and 500+ lab tests. Results online.',
+  svc2:'Diagnostics',svc2d:'Ultrasound, MRI, CT, X-ray, echocardiography, Doppler vascular.',
+  svc3:'Treatment',svc3d:'Consultations, procedures, physiotherapy, and surgeries.',
+  cl_lbl:'Samarkand',cl_t1:'CITY ',cl_t2:'CLINICS',cl_all:'All Clinics',
+  f_open:'● Open Now',f_24:'⏰ Open 24/7',f_onl:'📅 Online Booking',f_wknd:'📆 Weekends',
+  cl1t:'Multi-profile Medical Center',cl2t:'Premium Private Clinic',cl3t:'Laboratory & Diagnostics',
+  op_now:'● Open',h24:'⏰ 24/7',sp_car_s:'Cardio',surg:'Surgery',bk_sm:'Book',
+  cta_t:'BOOK AN APPOINTMENT NOW',cta_d:'Online booking 24/7. Confirmation in 5 minutes. SMS reminder.',
+  call:'📞 Call Us',
+  ft_desc:'Smart medical appointment platform in Samarkand. 1000+ doctors and 230+ clinics. Book online 24/7.',
+  fc1:'Services',fc2:'Clinics',fc3:'Contacts',
+  sm_onl:'Online Consultation',sm_hom:'Home Visit',sm_all_cl:'All Clinics',
+  sm_add:'Add a Clinic',sm_promo:'Promotions',addr:'12 Registon St, Samarkand',
+  sm_abt:'About Us',sm_prv:'Privacy Policy',sm_trm:'Terms of Use',
+  sm_title:'SITE MAP',sm_c1:'Doctors & Appointments',sm_c2:'Services',sm_c3:'Clinics',sm_c4:'About Us',
+  sm_uzi:'Ultrasound',sm_mri:'MRI',sm_ecg:'Echocardiography',sm_rev:'Reviews',
+  sm_part:'Partners',sm_lab:'Laboratories',sm_den_cl:'Dental Clinics',sm_app:'Mobile App',
+  m_t:'BOOK A DOCTOR',m_s:'Fill the form — confirmation via SMS',
+  lb_nm:'Your Name',ph_nm:'Last Name First Name',lb_ph:'Phone',lb_bd:'Date of Birth',
+  lb_dt:'Appointment Date',lb_tm:'Time',lb_cm:'Comment',ph_cm:'Describe symptoms or reason for visit...',
+  m_btn:'Confirm Booking →',sc_t:'BOOKED SUCCESSFULLY!',
+  sc_d:'Confirmation will arrive on your phone within a few minutes.',sc_cl:'Close',
+  mq:['Cardiology','Dentistry','Neurology','Pediatrics','Diagnostics','Ultrasound','MRI','Laboratory','Ophthalmology','Surgery']
+}
+};
+
+let lang='ru';
+
+function setL(l){
+  lang=l;
+  document.querySelectorAll('.lb').forEach(b=>b.classList.remove('on'));
+  document.querySelector(`.lb[onclick="setL('${l}')"]`).classList.add('on');
+  applyT();
+  buildMQ();
+}
+
+function applyT(){
+  const t=T[lang];
+  document.querySelectorAll('[data-k]').forEach(el=>{
+    const k=el.getAttribute('data-k');
+    if(t[k]!==undefined) el.textContent=t[k];
+  });
+  document.querySelectorAll('[data-ph]').forEach(el=>{
+    const k=el.getAttribute('data-ph');
+    if(t[k]!==undefined) el.placeholder=t[k];
+  });
+}
+
+function buildMQ(){
+  const items=T[lang].mq;
+  const dbl=[...items,...items];
+  document.getElementById('mqt').innerHTML=dbl.map(i=>
+    `<span class="mq-item">${i}<span class="mq-dot"></span></span>`
+  ).join('');
+}
+
+// sitemap
+function oSmp(){document.getElementById('smp').classList.add('on');document.body.style.overflow='hidden'}
+function cSmp(){document.getElementById('smp').classList.remove('on');document.body.style.overflow=''}
+
+// modal
+function oMod(){
+  document.getElementById('mov').classList.add('on');
+  document.getElementById('fst').style.display='block';
+  document.getElementById('sst').style.display='none';
+  document.getElementById('msub').textContent=T[lang]['m_s']||'';
+  document.body.style.overflow='hidden';
+}
+function oModD(name,spKey){
+  oMod();
+  document.getElementById('msub').textContent=(lang==='en'?'Booking with ':lang==='uz'?'Yozilish: ':'Запись к ')+name;
+  const sel=document.getElementById('msp');
+  const val=T[lang][spKey]||'';
+  for(let i=0;i<sel.options.length;i++){
+    if(sel.options[i].textContent.trim()===val){sel.selectedIndex=i;break}
+  }
+}
+function cMod(){document.getElementById('mov').classList.remove('on');document.body.style.overflow=''}
+function hOvl(e){if(e.target===document.getElementById('mov'))cMod()}
+function subm(){
+  const n=document.getElementById('mn').value.trim();
+  const p=document.getElementById('mp').value.trim();
+  if(!n||!p){
+    const msgs={ru:'Пожалуйста, заполните имя и телефон',uz:'Iltimos, ism va telefon kiriting',en:'Please fill in your name and phone'};
+    alert(msgs[lang]);return;
+  }
+  document.getElementById('fst').style.display='none';
+  document.getElementById('sst').style.display='block';
+  applyT();
+}
+
+// filter tags
+document.querySelectorAll('.ftag').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('.ftag').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');
+  });
+});
+
+// search tabs
+document.querySelectorAll('.stab').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('.stab').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');
+  });
+});
+
+// smooth scroll
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]');
+  if(a){const id=a.getAttribute('href');if(id.length>1){const t=document.querySelector(id);if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'})}}}
+});
+
+// init
+document.getElementById('sd').value=new Date().toISOString().split('T')[0];
+document.getElementById('mad').value=new Date().toISOString().split('T')[0];
+buildMQ();
+applyT();
+</script>
+</body>
+</html>
